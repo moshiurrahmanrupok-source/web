@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Name | Psychologist & Performance Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #0f172a;
+            --accent: #0d9488;
+            --soft-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #0f172a, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link.active {
+            color: #0d9488;
+            font-weight: 600;
+            border-bottom: 2px solid #0d9488;
+        }
+
+        .capacity-bar-fill {
+            width: 60%; /* Represents 3/5 slots taken */
+            animation: grow 2s ease-out;
+        }
+
+        @keyframes grow {
+            from { width: 0; }
+            to { width: 60%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold">DR</div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900">DR. [NAME]</span>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="showPage('home')" class="nav-link active py-2 text-sm uppercase tracking-wider">Home</button>
+                    <button onclick="showPage('about')" class="nav-link py-2 text-sm uppercase tracking-wider">About</button>
+                    <button onclick="showPage('services')" class="nav-link py-2 text-sm uppercase tracking-wider">Services</button>
+                    <button onclick="showPage('resources')" class="nav-link py-2 text-sm uppercase tracking-wider">Resources</button>
+                    <button onclick="showPage('contact')" class="nav-link py-2 text-sm uppercase tracking-wider">Contact</button>
+                    <button onclick="showPage('contact')" class="bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-700 transition-all shadow-md">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-slate-600">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-6 space-y-4 shadow-xl">
+            <button onclick="showPage('home')" class="block w-full text-left text-lg font-medium text-slate-700">Home</button>
+            <button onclick="showPage('about')" class="block w-full text-left text-lg font-medium text-slate-700">About</button>
+            <button onclick="showPage('services')" class="block w-full text-left text-lg font-medium text-slate-700">Services</button>
+            <button onclick="showPage('resources')" class="block w-full text-left text-lg font-medium text-slate-700">Resources</button>
+            <button onclick="showPage('contact')" class="block w-full text-left text-lg font-medium text-slate-700">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <main id="home-page" class="page-content active pt-20">
+        
+        <!-- Section 1: Hero -->
+        <section class="relative min-h-[90vh] flex items-center overflow-hidden bg-white">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-teal-50 rounded-full blur-3xl opacity-60"></div>
+                <div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-slate-100 rounded-full blur-3xl opacity-60"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center relative z-10 py-12">
+                <div>
+                    <span class="inline-block px-4 py-1 rounded-full bg-teal-50 text-teal-700 text-sm font-semibold mb-6">
+                        For Executives, Entrepreneurs & Leaders
+                    </span>
+                    <h1 class="text-5xl md:text-6xl font-bold text-slate-900 leading-tight mb-6">
+                        Reclaim Your Mental Clarity & Build <span class="gradient-text">Unshakeable Resilience.</span>
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-8 leading-relaxed max-w-lg">
+                        Evidence-based psychology coaching for high-achieving professionals who want to thrive, not just survive—without medication or burnout.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <button onclick="showPage('contact')" class="bg-teal-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-teal-700 hover:-translate-y-1 transition-all shadow-lg shadow-teal-600/20">
+                            Book Your Free 15-Min Discovery Call
+                        </button>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500 italic">No pressure. Completely confidential.</p>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-teal-100 rounded-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500"></div>
+                    <!-- Placeholder for Headshot -->
+                    <div class="relative bg-slate-200 h-[500px] rounded-2xl overflow-hidden shadow-2xl flex items-center justify-center border-4 border-white">
+                         <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop" alt="Dr. Name" class="object-cover w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Problem Agitation -->
+        <section class="py-24 bg-slate-900 text-white">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12">Feel Like You're Constantly Fighting an Uphill Battle?</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="space-y-6">
+                        <p class="text-slate-300 text-lg">You've achieved success on paper. But inside, you're exhausted.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-rose-500 text-xl">❌</span>
+                                <span>You lie awake at 3 AM replaying every decision.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-rose-500 text-xl">❌</span>
+                                <span>You feel like a fraud waiting to be exposed.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-rose-500 text-xl">❌</span>
+                                <span>You're snapping at loved ones because your tank is empty.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-rose-500 text-xl">❌</span>
+                                <span>You've tried meditation, apps, and self-help books — but nothing sticks.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 flex flex-col justify-center">
+                        <p class="text-2xl font-serif italic text-teal-400 mb-4">"You don't need more advice. You need a strategy rooted in science."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Solution -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold text-slate-900 mb-16">Therapy That Works As Hard As You Do.</h2>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-shadow">
+                        <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Assess</h3>
+                        <p class="text-slate-600">Deep dive into your current mental architecture and identify core blocks.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-shadow">
+                        <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Rewire</h3>
+                        <p class="text-slate-600">Apply neuroscience-backed techniques to change reactive thought patterns.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-shadow">
+                        <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Thrive</h3>
+                        <p class="text-slate-600">Achieve unshakeable resilience and align your success with fulfillment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Credentials -->
+        <section class="py-24 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-8">Backed by Science. <br>Delivered with Empathy.</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 text-lg">
+                                <i class="fa-solid fa-graduation-cap text-teal-600"></i>
+                                <span>Ph.D. / Psy.D. in Clinical Psychology, [University Name]</span>
+                            </li>
+                            <li class="flex items-center gap-4 text-lg">
+                                <i class="fa-solid fa-id-card text-teal-600"></i>
+                                <span>Licensed Psychologist (License #XXXXX)</span>
+                            </li>
+                            <li class="flex items-center gap-4 text-lg">
+                                <i class="fa-solid fa-briefcase text-teal-600"></i>
+                                <span>10+ Years Clinical Experience</span>
+                            </li>
+                            <li class="flex items-center gap-4 text-lg">
+                                <i class="fa-solid fa-users text-teal-600"></i>
+                                <span>500+ Clients Supported</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8 opacity-50 grayscale hover:grayscale-0 transition-all">
+                        <!-- Placeholder Logos -->
+                        <div class="h-20 bg-slate-200 rounded flex items-center justify-center font-bold">Psychology Today</div>
+                        <div class="h-20 bg-slate-200 rounded flex items-center justify-center font-bold">Forbes</div>
+                        <div class="h-20 bg-slate-200 rounded flex items-center justify-center font-bold">Local News</div>
+                        <div class="h-20 bg-slate-200 rounded flex items-center justify-center font-bold">Board Cert.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Benefits vs Features -->
+        <section class="py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-16">What Changes When We Work Together?</h2>
+                <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-6 text-lg">Instead of...</th>
+                                <th class="p-6 text-lg">You Get...</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-6 text-slate-500 italic">Endless venting sessions</td>
+                                <td class="p-6 font-semibold">Actionable tools you use immediately</td>
+                            </tr>
+                            <tr class="bg-teal-50/30">
+                                <td class="p-6 text-slate-500 italic">Generic coping strategies</td>
+                                <td class="p-6 font-semibold">Personalized neuroscience-backed plans</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 text-slate-500 italic">Feeling judged</td>
+                                <td class="p-6 font-semibold">A confidential, non-judgmental partnership</td>
+                            </tr>
+                            <tr class="bg-teal-50/30">
+                                <td class="p-6 text-slate-500 italic">Temporary relief</td>
+                                <td class="p-6 font-semibold">Long-term emotional resilience</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Testimonials -->
+        <section class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-16">Real Results From Real Professionals.</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                        <div class="text-teal-500 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-lg mb-6 leading-relaxed">"I was skeptical about therapy. But within 4 sessions, my anxiety was manageable again. I'm sleeping through the night for the first time in years."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-slate-200 rounded-full"></div>
+                            <span class="font-bold">Sarah J., CEO</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                        <div class="text-teal-500 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-lg mb-6 leading-relaxed">"Dr. [Name] doesn't just listen. She gives you a roadmap. My business performance improved because my mind was clearer."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-slate-200 rounded-full"></div>
+                            <span class="font-bold">Michael T., Founder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: The Godfather Offer -->
+        <section class="py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-teal-600 rounded-[3rem] p-12 text-white relative overflow-hidden shadow-2xl">
+                    <div class="absolute top-0 right-0 p-8">
+                        <div class="bg-rose-500 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full animate-bounce">
+                            Limited Time
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-4xl font-bold mb-4">Start Your Journey Risk-Free.</h2>
+                    <div class="text-teal-100 text-2xl mb-8 flex items-center gap-3">
+                        <span class="line-through opacity-60 text-lg">$250 Value</span>
+                        <span class="font-bold text-white uppercase tracking-wider text-sm bg-teal-800 px-3 py-1 rounded">FREE</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">What You Get:</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-300"></i> Clarify your biggest mental block</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-300"></i> Learn if we're a good fit</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-300"></i> Walk away with 1 actionable tool</li>
+                            </ul>
+                        </div>
+                        <div class="bg-teal-700/50 p-6 rounded-2xl border border-teal-500/30">
+                            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-gift text-rose-300"></i> Bonus
+                            </h3>
+                            <p class="text-teal-50 text-sm mb-4">Book within 48 hours to get the <strong>'Resilience Toolkit' PDF</strong> ($97 Value).</p>
+                            <ul class="text-sm space-y-2 text-teal-100">
+                                <li>• Morning Routine Guide</li>
+                                <li>• Anxiety Reset Script</li>
+                                <li>• Sleep Hygiene Checklist</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <button onclick="showPage('contact')" class="bg-white text-teal-600 px-10 py-5 rounded-2xl text-xl font-bold hover:bg-slate-50 transition-all shadow-xl w-full sm:w-auto">
+                            Claim Your Free Discovery Call
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Scarcity -->
+        <section class="py-16 bg-slate-50">
+            <div class="max-w-2xl mx-auto px-4 text-center">
+                <h2 class="text-2xl font-bold mb-6">Limited Availability for New Clients.</h2>
+                <p class="text-slate-600 mb-8">To ensure the highest quality care, I only accept 5 new clients per month.</p>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span>Current Status: 2 Spots Remaining</span>
+                        <span class="text-teal-600">March 2024</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden">
+                        <div class="capacity-bar-fill h-full bg-teal-600"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Guarantee -->
+        <section class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-8">Your Privacy & Satisfaction Guaranteed.</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="p-6">
+                        <i class="fa-solid fa-lock text-3xl text-teal-600 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">100% Confidential</h3>
+                        <p class="text-slate-600">All sessions are HIPAA-compliant and secure.</p>
+                    </div>
+                    <div class="p-6">
+                        <i class="fa-solid fa-handshake text-3xl text-teal-600 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Fit Guarantee</h3>
+                        <p class="text-slate-600">If you don't feel supported after the first session, I'll help you find a better fit—no hard feelings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Final CTA & P.S. -->
+        <section class="py-24 bg-slate-900 text-white relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Feel Like Yourself Again?</h2>
+                <p class="text-xl text-slate-300 mb-12">You've carried this long enough. Let's build the mental resilience you deserve.</p>
+                <div class="flex flex-col items-center gap-6">
+                    <button onclick="showPage('contact')" class="bg-teal-500 hover:bg-teal-400 text-slate-900 px-12 py-5 rounded-2xl text-xl font-bold transition-all shadow-xl shadow-teal-500/20">
+                        Book Your Discovery Call Now
+                    </button>
+                    <a href="mailto:hello@psychologistname.com" class="text-teal-400 font-medium underline underline-offset-4">Email Us: hello@psychologistname.com</a>
+                </div>
+                
+                <div class="mt-24 pt-12 border-t border-slate-800 text-left max-w-2xl mx-auto">
+                    <h4 class="text-xl font-bold text-teal-400 mb-4">P.S. — Don't Wait Until Burnout Hits.</h4>
+                    <p class="text-slate-400 italic mb-6">The best time to invest in your mental health was yesterday. The second-best time is now. Remember: Only 2 spots remain this month. Secure yours before they're gone.</p>
+                    <button onclick="showPage('contact')" class="text-white font-bold flex items-center gap-2 group">
+                        Yes — I Want My Free Discovery Call <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Page 2: About -->
+    <main id="about-page" class="page-content pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="bg-slate-200 aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+                         <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop" alt="Dr. Name" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-4xl font-bold mb-8">Hi, I'm Dr. [Name]. <br><span class="text-teal-600">I Help High-Achievers Master Their Minds.</span></h1>
+                    <div class="space-y-6 text-slate-600 text-lg leading-relaxed">
+                        <p>I didn't always understand the pressure you're under. Early in my career, I saw how professionals were sacrificing their health, relationships, and peace for external metrics of success.</p>
+                        <p>My journey into specialized psychology coaching began when I realized that traditional therapy often lacked the strategic, performance-oriented approach that leaders actually need.</p>
+                        <p>I became a psychologist because I believe success shouldn't cost you your peace. My mission is to bridge the gap between clinical expertise and executive performance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 grid md:grid-cols-2 gap-16">
+                <div class="bg-white p-12 rounded-[2rem] border border-slate-200">
+                    <h2 class="text-2xl font-bold mb-8">My Qualifications</h2>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-certificate text-teal-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">Clinical Psychology Doctorate</h4>
+                                <p class="text-slate-500">Specializing in cognitive-behavioral interventions and neuroscience.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-certificate text-teal-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">Board Certification</h4>
+                                <p class="text-slate-500">Licensed to practice in [State/Country] with 10+ years experience.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-certificate text-teal-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">Advanced Training</h4>
+                                <p class="text-slate-500">Certified in EMDR and Performance Psychology for Executives.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold mb-6">Beyond the Office</h2>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">When I'm not working with clients, you can find me hiking the local trails, practicing mindfulness, or spending quality time with my family. I believe in practicing the balance I preach.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="h-48 bg-slate-200 rounded-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <div class="h-48 bg-slate-200 rounded-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page 3: Services -->
+    <main id="services-page" class="page-content pt-32 pb-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-20">
+                <h1 class="text-4xl font-bold mb-4">Ways We Can Work Together.</h1>
+                <p class="text-slate-600 max-w-2xl mx-auto">Tailored support for individual breakthroughs, group growth, or organizational transformation.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-10 rounded-[2rem] shadow-sm border border-slate-200 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center mb-8 group-hover:bg-teal-600 transition-colors">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">Private Psychology Coaching</h2>
+                    <p class="text-slate-500 mb-6">Best For: Executives needing personalized, deep-dive support.</p>
+                    <ul class="space-y-4 mb-8 text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Weekly 50-min sessions</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Voxer support access</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Custom action plans</li>
+                    </ul>
+                    <button onclick="showPage('contact')" class="w-full py-4 rounded-xl border-2 border-slate-900 font-bold hover:bg-slate-900 hover:text-white transition-all">Apply for 1:1 Coaching</button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-teal-600 p-10 rounded-[2rem] shadow-xl text-white relative">
+                    <div class="absolute top-6 right-6 bg-teal-500 text-xs font-bold px-3 py-1 rounded-full uppercase">Most Popular</div>
+                    <div class="w-12 h-12 bg-white text-teal-600 rounded-xl flex items-center justify-center mb-8">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">The Resilience Blueprint</h2>
+                    <p class="text-teal-100 mb-6">Best For: Professionals wanting peer support + structure.</p>
+                    <ul class="space-y-4 mb-8 text-teal-50">
+                        <li class="flex gap-2"><i class="fa-solid fa-check"></i> 6-week immersive program</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check"></i> Weekly group calls</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check"></i> Resource library access</li>
+                    </ul>
+                    <button onclick="showPage('contact')" class="w-full py-4 rounded-xl bg-white text-teal-600 font-bold hover:bg-teal-50 transition-all">Join Next Cohort</button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-10 rounded-[2rem] shadow-sm border border-slate-200 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center mb-8 group-hover:bg-teal-600 transition-colors">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">Speaking & Workshops</h2>
+                    <p class="text-slate-500 mb-6">Best For: Teams needing mental health training.</p>
+                    <ul class="space-y-4 mb-8 text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Stress management</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Leadership resilience</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-teal-600"></i> Corporate wellness days</li>
+                    </ul>
+                    <button onclick="showPage('contact')" class="w-full py-4 rounded-xl border-2 border-slate-900 font-bold hover:bg-slate-900 hover:text-white transition-all">Inquire for Speaking</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page 4: Resources -->
+    <main id="resources-page" class="page-content pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Lead Magnet -->
+            <div class="bg-slate-900 rounded-[3rem] p-12 text-white flex flex-col md:flex-row items-center gap-12 mb-24">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-4">Free Guide: 5 Science-Backed Ways to Reset Your Anxiety in 5 Minutes.</h2>
+                    <p class="text-slate-400 mb-8">Get the exact protocols I use with my private clients to down-regulate the nervous system instantly.</p>
+                    <form class="flex flex-col sm:flex-row gap-4" onsubmit="event.preventDefault(); alert('Success! Check your email.');">
+                        <input type="email" placeholder="Enter Your Email" class="flex-grow px-6 py-4 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button class="bg-teal-600 hover:bg-teal-700 px-8 py-4 rounded-xl font-bold transition-all">Send Me The Guide</button>
+                    </form>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-64 h-80 bg-slate-800 border-4 border-slate-700 rounded-lg shadow-2xl rotate-3 flex items-center justify-center p-8 text-center">
+                        <div class="border-2 border-teal-500/30 p-4 w-full h-full">
+                            <div class="text-teal-500 mb-2"><i class="fa-solid fa-brain text-4xl"></i></div>
+                            <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Ultimate Reset</div>
+                            <div class="text-lg font-bold mt-2">ANXIETY RESET PROTOCOL</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Grid -->
+            <h2 class="text-3xl font-bold mb-12">Latest Articles & Insights</h2>
+            <div class="grid md:grid-cols-3 gap-8 mb-24">
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1499209974431-9dac3adaf471?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-widest">Burnout</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">How to Spot Burnout Before It Hits the Breaking Point</h3>
+                        <a href="#" class="text-slate-900 font-bold flex items-center gap-2">Read Article <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1541199249251-f713e6145474?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-widest">Sleep</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">The CEO's Guide to Better Sleep Hygiene</h3>
+                        <a href="#" class="text-slate-900 font-bold flex items-center gap-2">Read Article <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-widest">Performance</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">Managing Imposter Syndrome in High-Stake Meetings</h3>
+                        <a href="#" class="text-slate-900 font-bold flex items-center gap-2">Read Article <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Video Hub -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Watch & Learn</h2>
+                <p class="text-slate-600">Quick insights for busy minds.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="aspect-video bg-slate-900 rounded-[2rem] flex items-center justify-center relative group overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white text-3xl group-hover:scale-110 transition-transform cursor-pointer relative z-10">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <div class="absolute bottom-6 left-6 text-white text-left z-10">
+                        <h4 class="font-bold">The Science of Resilience</h4>
+                        <p class="text-sm opacity-80">12-minute workshop</p>
+                    </div>
+                </div>
+                <div class="aspect-video bg-slate-900 rounded-[2rem] flex items-center justify-center relative group overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white text-3xl group-hover:scale-110 transition-transform cursor-pointer relative z-10">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <div class="absolute bottom-6 left-6 text-white text-left z-10">
+                        <h4 class="font-bold">Neuroplasticity for Leaders</h4>
+                        <p class="text-sm opacity-80">8-minute insight</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page 5: Contact -->
+    <main id="contact-page" class="page-content pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h1 class="text-4xl font-bold mb-8 text-slate-900">Let's Connect.</h1>
+                    <div class="space-y-8 mb-12">
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email Us</h4>
+                                <p class="text-slate-500">hello@psychologistname.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Call Us</h4>
+                                <p class="text-slate-500">+1 (555) 000-0000</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Office</h4>
+                                <p class="text-slate-500">Virtual Worldwide / [City, State]</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Hours</h4>
+                                <p class="text-slate-500">Mon-Fri, 9am-5pm EST</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200">
+                        <h3 class="text-xl font-bold mb-6">Frequently Asked Questions</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="font-bold mb-2">Do you accept insurance?</h5>
+                                <p class="text-slate-600 text-sm">I operate as an out-of-network provider to ensure the highest level of privacy and personalized care. I can provide superbills for reimbursement.</p>
+                            </div>
+                            <div>
+                                <h5 class="font-bold mb-2">Are sessions virtual or in-person?</h5>
+                                <p class="text-slate-600 text-sm">Most sessions are conducted via a secure, HIPAA-compliant telehealth platform. In-person intensives available upon request.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[3rem] shadow-2xl border border-slate-100 h-fit">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Message sent! Dr. [Name] will get back to you shortly.');">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Name</label>
+                                <input type="text" class="w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="Your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Email</label>
+                                <input type="email" class="w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="email@address.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Main Challenge</label>
+                            <select class="w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <option>Anxiety & Stress</option>
+                                <option>Burnout Recovery</option>
+                                <option>High Performance Coaching</option>
+                                <option>Corporate Training</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-5 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="Tell me a bit about what's going on..."></textarea>
+                        </div>
+                        <button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-5 rounded-2xl text-xl font-bold transition-all shadow-lg shadow-teal-600/20">
+                            Send Message
+                        </button>
+                        <p class="text-center text-slate-400 text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> 100% HIPAA-Compliant & Secure
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-teal-600 rounded flex items-center justify-center text-white font-bold text-xs">DR</div>
+                    <span class="text-lg font-bold tracking-tight text-slate-900 uppercase">Dr. [Name]</span>
+                </div>
+                <div class="flex gap-8 text-sm text-slate-500 uppercase tracking-widest font-bold">
+                    <button onclick="showPage('home')" class="hover:text-teal-600">Home</button>
+                    <button onclick="showPage('about')" class="hover:text-teal-600">About</button>
+                    <button onclick="showPage('services')" class="hover:text-teal-600">Services</button>
+                    <button onclick="showPage('contact')" class="hover:text-teal-600">Privacy Policy</button>
+                </div>
+            </div>
+            <p class="text-slate-400 text-sm">© 2024 Dr. [Name] Clinical Psychology. All rights reserved. <br> Powered by PBL Digital Content Systems.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation Logic
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId + '-page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update nav active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.innerText.toLowerCase() === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // CTA buttons inside home page that redirect
+        function navigateTo(pageId) {
+            showPage(pageId);
+        }
+    </script>
+</body>
+</html>
